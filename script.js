@@ -121,16 +121,7 @@ closeRecipe.addEventListener("click", function() {
   z-index: 1000;
 }
 
-.recipe-modal-content {
-  background: #fffdf7;
-  padding: 30px;
-  border-radius: 18px;
-  max-width: 550px;
-  width: 100%;
-  max-height: 80vh;
-  overflow-y: auto;
-  position: relative;
-}
+
 
 #closeRecipe {
   position: absolute;

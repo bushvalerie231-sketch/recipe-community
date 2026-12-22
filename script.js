@@ -54,3 +54,24 @@ recipeForm.addEventListener("submit", function(event) {
 
   alert("Your recipe has been added! 🍓");
 });
+const recipeList = document.getElementById("recipeList");
+
+recipeList.addEventListener("click", function(event) {
+  const button = event.target.closest("button");
+
+  if (!button) return;
+
+  const card = button.closest(".recipe-card");
+
+  if (!card) return;
+
+  const details = card.querySelectorAll("p");
+
+  let message = card.querySelector("h3").textContent;
+
+  details.forEach(function(detail) {
+    message += "\n\n" + detail.textContent;
+  });
+
+  alert(message);
+});

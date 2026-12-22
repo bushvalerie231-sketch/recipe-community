@@ -110,7 +110,7 @@ recipeList.addEventListener("click", function(event) {
 closeRecipe.addEventListener("click", function() {
   recipeModal.style.display = "none";
 });
-.recipe-modal {
+
   display: none;
   position: fixed;
   inset: 0;

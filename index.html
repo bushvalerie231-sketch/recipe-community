@@ -1,46 +1,94 @@
-<article class="recipe-card">
-<article class="recipe-card">
-  <h3>🍝 Homemade Italian Pasta</h3>
-  <p>A comforting Italian classic.</p>
-  <button>View Recipe</button>
-</article>          
-          <h3>🍓 Japanese Strawberry Mochi</h3>
-          <p>A sweet and chewy treat.</p>
-          <button>View Recipe</button>
-        </article>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TableTales | Recipes Around the World</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 
-        <article class="recipe-card">
-          <h3>🌮 Mexican Street Tacos</h3>
-          <p>A delicious street-food favorite.</p>
-          <button>View Recipe</button>
-        </article>
-      </div>
-    </section>
-  </main>
-id="recipeCountry"
+<body>
+
+<header>
+  <h1>🍓 TableTales</h1>
+  <p>Recipes bring the world together.</p>
+</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#recipes">Explore</a>
+  <a href="#share">Share a Recipe</a>
+</nav>
+
+<main>
+
+<section class="welcome">
+  <h2>A world of flavors awaits 🌎</h2>
+  <p>Discover recipes and share your favorites!</p>
+  <input type="text" placeholder="Search for a recipe...">
+</section>
+
+<section class="recipes" id="recipes">
+  <h2>Explore Recipes ✨</h2>
+
+  <div id="recipeList">
+
+    <article class="recipe-card">
+      <h3>🍝 Homemade Italian Pasta</h3>
+      <p>A comforting Italian classic.</p>
+    </article>
+
+    <article class="recipe-card">
+      <h3>🍓 Japanese Strawberry Mochi</h3>
+      <p>A sweet and chewy treat.</p>
+    </article>
+
+    <article class="recipe-card">
+      <h3>🌮 Mexican Street Tacos</h3>
+      <p>A delicious street-food favorite.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="share-recipe" id="share">
+  <h2>Share Your Recipe 🍓</h2>
+  <p>Share a little taste of your world!</p>
+
+  <form id="recipeForm">
+
+    <input type="text"
+      id="recipeName"
+      placeholder="Recipe name"
+      required>
+
+    <input type="text"
+      id="recipeCountry"
       placeholder="Which country is it from?"
-      required
-    >
+      required>
 
     <textarea
       id="recipeIngredients"
       placeholder="List your ingredients..."
-      required
-    ></textarea>
+      required></textarea>
 
     <textarea
       id="recipeInstructions"
       placeholder="Write your cooking instructions..."
-      required
-    ></textarea>
+      required></textarea>
 
     <button type="submit">Publish Recipe 🌎</button>
 
   </form>
 </section>
-  <footer>
-    <p>Made with love, shared with the world. ❤️</p>
-  </footer>
+
+</main>
+
+<footer>
+  <p>Made with love, shared with the world. ❤️</p>
+</footer>
+
 <script src="script.js"></script>
+
 </body>
 </html>

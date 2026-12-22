@@ -76,3 +76,68 @@ recipeList.addEventListener("click", function(event) {
 
   alert(message);
 });
+const recipeModal = document.getElementById("recipeModal");
+const recipeDetails = document.getElementById("recipeDetails");
+const closeRecipe = document.getElementById("closeRecipe");
+
+recipeList.addEventListener("click", function(event) {
+  const button = event.target.closest("button");
+
+  if (!button) return;
+
+  const card = button.closest(".recipe-card");
+
+  if (!card) return;
+
+  recipeDetails.innerHTML = "";
+
+  const title = card.querySelector("h3").textContent;
+  const paragraphs = card.querySelectorAll("p");
+
+  const heading = document.createElement("h2");
+  heading.textContent = title;
+  recipeDetails.appendChild(heading);
+
+  paragraphs.forEach(function(paragraph) {
+    const text = document.createElement("p");
+    text.textContent = paragraph.textContent;
+    recipeDetails.appendChild(text);
+  });
+
+  recipeModal.style.display = "flex";
+});
+
+closeRecipe.addEventListener("click", function() {
+  recipeModal.style.display = "none";
+});
+.recipe-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.recipe-modal-content {
+  background: #fffdf7;
+  padding: 30px;
+  border-radius: 18px;
+  max-width: 550px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+#closeRecipe {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}

@@ -1,20 +1,38 @@
 const searchBox = document.querySelector(".welcome input");
-const recipeCards = document.querySelectorAll(".recipe-card");
 
-searchBox.addEventListener("input", function () {
+function updateRecipeSearch() {
   const searchText = searchBox.value.toLowerCase();
+  const recipeCards = document.querySelectorAll(".recipe-card");
 
-  recipeCards.forEach(function (card) {
+  recipeCards.forEach(function(card) {
     const recipeName = card.textContent.toLowerCase();
 
-    if (recipeName.includes(searchText)) {
-      card.style.display = "block";
-    } else {
-      card.style.display = "none";
-    }
+    card.style.display = recipeName.includes(searchText)
+      ? "block"
+      : "none";
   });
-});
-const origin = document.createElement("p");
+}
+
+searchBox.addEventListener("input", updateRecipeSearch);
+
+
+const recipeForm = document.getElementById("recipeForm");
+
+recipeForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("recipeName").value.trim();
+  const country = document.getElementById("recipeCountry").value.trim();
+  const ingredients = document.getElementById("recipeIngredients").value.trim();
+  const instructions = document.getElementById("recipeInstructions").value.trim();
+
+  const recipeCard = document.createElement("article");
+  recipeCard.className = "recipe-card";
+
+  const title = document.createElement("h3");
+  title.textContent = "🍽️ " + name;
+
+  const origin = document.createElement("p");
   origin.textContent = "🌎 From: " + country;
 
   const ingredientText = document.createElement("p");
@@ -31,6 +49,8 @@ const origin = document.createElement("p");
   document.getElementById("recipeList").appendChild(recipeCard);
 
   recipeForm.reset();
+
+  updateRecipeSearch();
 
   alert("Your recipe has been added! 🍓");
 });

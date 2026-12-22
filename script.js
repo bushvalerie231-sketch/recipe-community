@@ -54,6 +54,7 @@ recipeForm.addEventListener("submit", function(event) {
 
   alert("Your recipe has been added! 🍓");
 });
+console.log("View Recipe code is running!");
 const recipeList = document.getElementById("recipeList");
 
 recipeList.addEventListener("click", function(event) {

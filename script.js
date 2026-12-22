@@ -14,3 +14,23 @@ searchBox.addEventListener("input", function () {
     }
   });
 });
+const origin = document.createElement("p");
+  origin.textContent = "🌎 From: " + country;
+
+  const ingredientText = document.createElement("p");
+  ingredientText.textContent = "Ingredients: " + ingredients;
+
+  const instructionText = document.createElement("p");
+  instructionText.textContent = "Instructions: " + instructions;
+
+  recipeCard.appendChild(title);
+  recipeCard.appendChild(origin);
+  recipeCard.appendChild(ingredientText);
+  recipeCard.appendChild(instructionText);
+
+  document.getElementById("recipeList").appendChild(recipeCard);
+
+  recipeForm.reset();
+
+  alert("Your recipe has been added! 🍓");
+});

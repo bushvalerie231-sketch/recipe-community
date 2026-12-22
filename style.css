@@ -142,3 +142,37 @@ footer {
     font-size: 24px;
   }
 }
+.share-recipe {
+  margin-top: 35px;
+  padding: 30px;
+  background: #e6eddf;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.share-recipe h2 {
+  color: #526b50;
+  margin-bottom: 10px;
+}
+
+.share-recipe p {
+  margin-bottom: 20px;
+}
+
+#recipeForm {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 550px;
+  margin: auto;
+}
+
+#recipeForm input,
+#recipeForm textarea {
+  padding: 14px;
+  border: 1px solid #cbd4c1;
+  border-radius: 12px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  width: 100%;
+}

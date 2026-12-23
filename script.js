@@ -92,7 +92,7 @@ instructionsHeading.textContent = "👩‍🍳 Instructions";
 recipeDetails.appendChild(instructionsHeading);
 
 const instructions = document.createElement("p");
-instructions.textContent = paragraphs[1]?.textContent || "No instructions added yet.";
+instructions.textContent = paragraphs[2]?.textContent || "No instructions added yet.";
 recipeDetails.appendChild(instructions);
   recipeModal.style.display = "flex";
 });

@@ -12,7 +12,24 @@ function updateRecipeSearch() {
       : "none";
   });
 }
+const tabButtons = document.querySelectorAll(".tab-button");
+const recipeCards = document.querySelectorAll(".recipe-card");
 
+tabButtons.forEach(function(button) {
+  button.addEventListener("click", function() {
+    tabButtons.forEach(function(tab) {
+      tab.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    const category = button.dataset.category;
+
+    recipeCards.forEach(function(card) {
+      card.style.display = "block";
+    });
+  });
+});
 searchBox.addEventListener("input", updateRecipeSearch);
 
 

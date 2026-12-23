@@ -125,6 +125,8 @@ const chatInput = document.getElementById("chatInput");
 sendChat.addEventListener("click", function() {
   const message = chatInput.value.trim().toLowerCase();
 
+console.log("User typed:", message);
+
   if (message === "") return;
 
   const userMessage = document.createElement("p");

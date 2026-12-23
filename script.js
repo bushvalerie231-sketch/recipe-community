@@ -122,17 +122,36 @@ closeRecipe.addEventListener("click", function() {
   recipeModal.style.display = "none";
 });
 const chatInput = document.getElementById("chatInput");
-const sendChat = document.getElementById("sendChat");
-const chatMessages = document.getElementById("chatMessages");
-
 sendChat.addEventListener("click", function() {
-  const message = chatInput.value.trim();
+  const message = chatInput.value.trim().toLowerCase();
 
   if (message === "") return;
 
   const userMessage = document.createElement("p");
   userMessage.innerHTML = "<strong>You:</strong> " + message;
   chatMessages.appendChild(userMessage);
+
+  let reply = "";
+
+  if (message.includes("substitute") || message.includes("instead of")) {
+    reply = "Tell me which ingredient you want to replace, and I'll suggest some alternatives! 🥕";
+  } 
+  else if (message.includes("recipe") || message.includes("idea")) {
+    reply = "How about homemade pasta, strawberry mochi, or creamy tomato soup? 🍓";
+  } 
+  else if (message.includes("bake") || message.includes("oven")) {
+    reply = "Remember to preheat your oven and measure your ingredients carefully! 🧁";
+  } 
+  else if (message.includes("hello") || message.includes("hi")) {
+    reply = "Hello! Welcome to TableTales! What are we cooking today? 💗";
+  } 
+  else {
+    reply = "I'd love to help! Try asking me about recipes, baking, or ingredient substitutions. 👩‍🍳";
+  }
+
+  const aiMessage = document.createElement("p");
+  aiMessage.innerHTML = "<strong>🤖 AI Chef:</strong> " + reply;
+  chatMessages.appendChild(aiMessage);
 
   chatInput.value = "";
 });

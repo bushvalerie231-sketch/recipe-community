@@ -1,13 +1,20 @@
 const searchBox = document.querySelector(".welcome input");
 
-function updateRecipeSearch() {
+unction updateRecipeSearch() {
   const searchText = searchBox.value.toLowerCase();
+
+  const activeTab = document.querySelector(".tab-button.active");
+  const category = activeTab ? activeTab.dataset.category : "hot";
+
   const recipeCards = document.querySelectorAll(".recipe-card");
 
   recipeCards.forEach(function(card) {
     const recipeName = card.textContent.toLowerCase();
 
-    card.style.display = recipeName.includes(searchText)
+    const matchesSearch = recipeName.includes(searchText);
+    const matchesCategory = card.dataset.category === category;
+
+    card.style.display = matchesSearch && matchesCategory
       ? "block"
       : "none";
   });
@@ -23,13 +30,8 @@ tabButtons.forEach(function(button) {
 
     button.classList.add("active");
 
-    const category = button.dataset.category;
-
-    recipeCards.forEach(function(card) {
-  const matchesCategory = card.dataset.category === category;
-
-  card.style.display = matchesCategory ? "block" : "none";
-});
+   
+updateRecipeSearch();
   });
 });
 searchBox.addEventListener("input", updateRecipeSearch);

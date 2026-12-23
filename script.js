@@ -57,25 +57,7 @@ recipeForm.addEventListener("submit", function(event) {
 console.log("View Recipe code is running!");
 const recipeList = document.getElementById("recipeList");
 
-recipeList.addEventListener("click", function(event) {
-  const button = event.target.closest("button");
 
-  if (!button) return;
-
-  const card = button.closest(".recipe-card");
-
-  if (!card) return;
-
-  const details = card.querySelectorAll("p");
-
-  let message = card.querySelector("h3").textContent;
-
-  details.forEach(function(detail) {
-    message += "\n\n" + detail.textContent;
-  });
-
-  alert(message);
-});
 const recipeModal = document.getElementById("recipeModal");
 const recipeDetails = document.getElementById("recipeDetails");
 const closeRecipe = document.getElementById("closeRecipe");

@@ -121,7 +121,21 @@ recipeDetails.appendChild(instructions);
 closeRecipe.addEventListener("click", function() {
   recipeModal.style.display = "none";
 });
+const chatInput = document.getElementById("chatInput");
+const sendChat = document.getElementById("sendChat");
+const chatMessages = document.getElementById("chatMessages");
 
+sendChat.addEventListener("click", function() {
+  const message = chatInput.value.trim();
+
+  if (message === "") return;
+
+  const userMessage = document.createElement("p");
+  userMessage.innerHTML = "<strong>You:</strong> " + message;
+  chatMessages.appendChild(userMessage);
+
+  chatInput.value = "";
+});
   
 
 

@@ -79,13 +79,21 @@ recipeList.addEventListener("click", function(event) {
   const heading = document.createElement("h2");
   heading.textContent = title;
   recipeDetails.appendChild(heading);
+const ingredientsHeading = document.createElement("h3");
+ingredientsHeading.textContent = "🥕 Ingredients";
+recipeDetails.appendChild(ingredientsHeading);
 
-  paragraphs.forEach(function(paragraph) {
-    const text = document.createElement("p");
-    text.textContent = paragraph.textContent;
-    recipeDetails.appendChild(text);
-  });
+const ingredients = document.createElement("p");
+ingredients.textContent = paragraphs[0]?.textContent || "No ingredients added yet.";
+recipeDetails.appendChild(ingredients);
 
+const instructionsHeading = document.createElement("h3");
+instructionsHeading.textContent = "👩‍🍳 Instructions";
+recipeDetails.appendChild(instructionsHeading);
+
+const instructions = document.createElement("p");
+instructions.textContent = paragraphs[1]?.textContent || "No instructions added yet.";
+recipeDetails.appendChild(instructions);
   recipeModal.style.display = "flex";
 });
 

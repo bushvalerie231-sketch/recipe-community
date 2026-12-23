@@ -114,12 +114,4 @@ closeRecipe.addEventListener("click", function() {
   
 
 
-#closeRecipe {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  border: none;
-  background: transparent;
-  font-size: 20px;
-  cursor: pointer;
-}
+

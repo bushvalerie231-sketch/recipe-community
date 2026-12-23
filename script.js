@@ -26,8 +26,10 @@ tabButtons.forEach(function(button) {
     const category = button.dataset.category;
 
     recipeCards.forEach(function(card) {
-      card.style.display = "block";
-    });
+  const matchesCategory = card.dataset.category === category;
+
+  card.style.display = matchesCategory ? "block" : "none";
+});
   });
 });
 searchBox.addEventListener("input", updateRecipeSearch);

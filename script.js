@@ -1,6 +1,6 @@
 const searchBox = document.querySelector(".welcome input");
 
-unction updateRecipeSearch() {
+function updateRecipeSearch() {
   const searchText = searchBox.value.toLowerCase();
 
   const activeTab = document.querySelector(".tab-button.active");

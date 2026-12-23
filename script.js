@@ -48,7 +48,7 @@ addFavoriteButtons();
   const recipeCards = document.querySelectorAll(".recipe-card");
 
   recipeCards.forEach(function(card) {
-    const recipeName = card.textContent.toLowerCase();
+    const recipeName = card.querySelector("h3").textContent.toLowerCase();
 
     const matchesSearch = recipeName.includes(searchText);
     const matchesCategory = category === "favorites"

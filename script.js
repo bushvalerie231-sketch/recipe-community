@@ -51,9 +51,11 @@ addFavoriteButtons();
     const recipeName = card.querySelector("h3").textContent.toLowerCase();
 
     const matchesSearch = recipeName.includes(searchText);
-    const matchesCategory = category === "favorites"
-  ? favoriteRecipes.includes(card.querySelector("h3").textContent)
-  : card.dataset.category === category;
+   const matchesCategory = searchText !== ""
+  ? true
+  : category === "favorites"
+    ? favoriteRecipes.includes(card.querySelector("h3").textContent)
+    : card.dataset.category === category;
     card.style.display = matchesSearch && matchesCategory
       ? "block"
       : "none";

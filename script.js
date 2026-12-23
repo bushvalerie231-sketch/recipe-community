@@ -1,6 +1,45 @@
 const searchBox = document.querySelector(".welcome input");
 
 function updateRecipeSearch() {
+  let favoriteRecipes = JSON.parse(localStorage.getItem("favoriteRecipes")) || [];
+  function addFavoriteButtons() {
+  const recipeCards = document.querySelectorAll(".recipe-card");
+
+  recipeCards.forEach(function(card) {
+    if (card.querySelector(".favorite-button")) return;
+
+    const button = document.createElement("button");
+    button.className = "favorite-button";
+
+    const title = card.querySelector("h3").textContent;
+
+    button.textContent = favoriteRecipes.includes(title)
+      ? "❤️ Saved"
+      : "🤍 Add to Favorites";
+
+    button.addEventListener("click", function() {
+      if (favoriteRecipes.includes(title)) {
+        favoriteRecipes = favoriteRecipes.filter(function(item) {
+          return item !== title;
+        });
+      } else {
+        favoriteRecipes.push(title);
+      }
+
+      localStorage.setItem("favoriteRecipes", JSON.stringify(favoriteRecipes));
+
+      button.textContent = favoriteRecipes.includes(title)
+        ? "❤️ Saved"
+        : "🤍 Add to Favorites";
+
+      updateRecipeSearch();
+    });
+
+    card.appendChild(button);
+  });
+}
+
+addFavoriteButtons();
   const searchText = searchBox.value.toLowerCase();
 
   const activeTab = document.querySelector(".tab-button.active");
@@ -12,8 +51,9 @@ function updateRecipeSearch() {
     const recipeName = card.textContent.toLowerCase();
 
     const matchesSearch = recipeName.includes(searchText);
-    const matchesCategory = card.dataset.category === category;
-
+    const matchesCategory = category === "favorites"
+  ? favoriteRecipes.includes(card.querySelector("h3").textContent)
+  : card.dataset.category === category;
     card.style.display = matchesSearch && matchesCategory
       ? "block"
       : "none";

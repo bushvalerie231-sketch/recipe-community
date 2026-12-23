@@ -136,6 +136,9 @@ sendChat.addEventListener("click", function() {
   if (message.includes("substitute") || message.includes("instead of")) {
     reply = "Tell me which ingredient you want to replace, and I'll suggest some alternatives! 🥕";
   } 
+    else if (message.includes("what can i make") || message.includes("what can i cook")) {
+  reply = "Tell me which ingredients you have, and I'll help you think of a recipe! For example, eggs, cheese, and flour could make a tasty savory pancake. 🍳";
+}
   else if (message.includes("recipe") || message.includes("idea")) {
     reply = "How about homemade pasta, strawberry mochi, or creamy tomato soup? 🍓";
   } 

@@ -132,8 +132,15 @@ sendChat.addEventListener("click", function() {
   chatMessages.appendChild(userMessage);
 
   let reply = "";
+if (
+  message.includes("eggs") &&
+  message.includes("cheese") &&
+  message.includes("flour")
+) {
+  reply = "You could make cheesy savory pancakes! 🧀 Mix flour, eggs, milk, and cheese into a batter, then cook in a lightly greased pan until fully cooked.";
+}
 
-  if (message.includes("substitute") || message.includes("instead of")) {
+  else if (message.includes("substitute") || message.includes("instead of")) {
     reply = "Tell me which ingredient you want to replace, and I'll suggest some alternatives! 🥕";
   } 
     else if (message.includes("what can i make") || message.includes("what can i cook")) {

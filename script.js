@@ -141,6 +141,27 @@ if (
 ) {
   reply = "You could make cheesy savory pancakes! 🧀 Mix flour, eggs, milk, and cheese into a batter, then cook in a lightly greased pan until fully cooked.";
 }
+  ) {
+  reply = "You could make banana pancakes! 🍌 Mash a ripe banana, mix with flour, eggs, and milk, then cook the batter in a lightly greased pan until cooked through.";
+}
+else if (
+  message.includes("tomato") &&
+  message.includes("pasta")
+) {
+  reply = "You could make tomato pasta! 🍝 Cook your pasta, prepare a tomato sauce, and combine them. Add herbs or cheese if you like!";
+}
+else if (
+  message.includes("strawberry") &&
+  message.includes("yogurt")
+) {
+  reply = "You could make a strawberry yogurt bowl! 🍓 Mix yogurt with chopped strawberries and add some granola if you have it.";
+}
+else if (
+  message.includes("eggs") &&
+  message.includes("milk")
+) {
+  reply = "You could make scrambled eggs! 🥚 Whisk eggs with a little milk and cook gently in a pan until fully set.";
+}
 else if (message.includes("what can i make") || message.includes("what can i cook")) {
   reply = "Tell me which ingredients you have, and I'll help you think of a recipe! 🍳";
 }

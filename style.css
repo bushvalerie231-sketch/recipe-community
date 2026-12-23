@@ -203,3 +203,24 @@ z-index: 1000;}
   font-size: 20px;
   cursor: pointer;
 }
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.tab-button {
+  background: #FFFDF8;
+  color: #765B55;
+  border: 2px solid #F4C2CC;
+  border-radius: 25px;
+  padding: 12px 18px;
+  font-family: Georgia, serif;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tab-button:hover,
+.tab-button.active {
+  background: #F8DDE3;
+  border-color: #E9AAB8;
+}

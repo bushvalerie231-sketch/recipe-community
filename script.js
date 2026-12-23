@@ -20,7 +20,7 @@ function updateRecipeSearch() {
   });
 }
 const tabButtons = document.querySelectorAll(".tab-button");
-const recipeCards = document.querySelectorAll(".recipe-card");
+
 
 tabButtons.forEach(function(button) {
   button.addEventListener("click", function() {

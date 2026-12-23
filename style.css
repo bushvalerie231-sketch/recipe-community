@@ -91,14 +91,13 @@ main {
 }
 
 .recipe-card {
-  background: white;
+  background: #FFFEFC;
   padding: 25px;
   border-radius: 18px;
-  border: 1px solid #eee8dc;
+  border: 2px solid #F4C2CC;
   box-shadow: 0 4px 12px #00000008;
   transition: transform 0.2s;
 }
-
 .recipe-card:hover {
   transform: translateY(-5px);
 }

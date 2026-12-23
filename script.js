@@ -84,7 +84,7 @@ ingredientsHeading.textContent = "🥕 Ingredients";
 recipeDetails.appendChild(ingredientsHeading);
 
 const ingredients = document.createElement("p");
-ingredients.textContent = paragraphs[0]?.textContent || "No ingredients added yet.";
+ingredients.textContent = paragraphs[1]?.textContent || "No ingredients added yet.";
 recipeDetails.appendChild(ingredients);
 
 const instructionsHeading = document.createElement("h3");
